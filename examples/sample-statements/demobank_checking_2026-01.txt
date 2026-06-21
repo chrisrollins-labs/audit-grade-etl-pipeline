@@ -1,0 +1,14 @@
+DEMOBANK CHECKING
+Account: DEMO-CHK-0001
+Statement Period: 2026-01-01 - 2026-01-31
+Opening Balance: $1,000.00
+Closing Balance: $1,250.00
+Total Deposits: $2,000.00
+Total Withdrawals: -$1,750.00
+
+Date | Description | Amount
+2026-01-03 | PAYROLL DIRECT DEPOSIT | 2000.00
+2026-01-05 | GROCERY MART 123 | -150.00
+2026-01-12 | RENT PAYMENT | -1200.00
+2026-01-20 | COFFEE HOUSE | -25.00
+2026-01-28 | ATM WITHDRAWAL | -375.00

@@ -1,0 +1,11 @@
+# institution: OpenLedger Export
+# account: GEN-1001
+# period_start: 2026-03-01
+# period_end: 2026-03-31
+# opening_balance: 250.00
+# closing_balance: 400.00
+# total_credits: 300.00
+# total_debits: -150.00
+date,description,amount
+2026-03-02,PARTIAL REFUND DEPOSIT,300.00
+2026-03-15,UTILITIES,-150.00
