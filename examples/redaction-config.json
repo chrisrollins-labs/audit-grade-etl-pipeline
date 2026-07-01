@@ -1,0 +1,7 @@
+{
+  "rules": [
+    { "name": "ssn", "pattern": "\\b\\d{3}-\\d{2}-\\d{4}\\b", "replacement": "[SSN]" },
+    { "name": "account_number", "pattern": "\\b\\d{8,17}\\b", "replacement": "[ACCT]" },
+    { "name": "email", "pattern": "\\b[\\w.+-]+@[\\w-]+\\.[\\w.-]+\\b", "replacement": "[EMAIL]" }
+  ]
+}
