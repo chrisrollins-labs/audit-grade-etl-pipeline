@@ -1,0 +1,11 @@
+flowchart LR
+    Src[source documents] --> Reg[extractor registry: sniff + dispatch]
+    Reg --> Ex[institution-specific parser]
+    Ex --> Gate{penny-exact reconciliation gate}
+    Gate -- mismatch --> Fail[loud failure]
+    Gate -- ties out --> Ing[idempotent ingest - SHA-256 keyed]
+    Ing --> DB[(SQLite - migrated schema)]
+    DB --> Cat[versioned categorizer - no-downgrade + locks]
+    Cat --> DB
+    DB --> Rep[deliverable workbook]
+    DB --> Rec[two-ledger reconciliation]
