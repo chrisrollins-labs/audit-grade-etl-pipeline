@@ -9,11 +9,16 @@ description = "Reference implementation for audit-grade extraction, reconciliati
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Chris Rollins" }]
+authors = [{ name = "Chris Rollins", email = "chrisrollins360@gmail.com" }]
 dependencies = ["openpyxl>=3.1"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10"]
+
+[project.urls]
+Homepage = "https://rollinsdigital.com"
+"Case study" = "https://rollinsdigital.com/projects/audit-grade-etl-pipeline"
+Repository = "https://github.com/chrisrollins-labs/audit-grade-etl-pipeline"
 
 [project.scripts]
 agpipe = "agpipeline.cli:main"

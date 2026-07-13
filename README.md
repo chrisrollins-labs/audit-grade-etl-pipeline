@@ -72,6 +72,16 @@ The suite is deterministic and offline: no network, no clock, no randomness. Mon
 - [docs/architecture/](docs/architecture/) — the pipeline and the data model.
 - [docs/decisions/](docs/decisions/) — the ADRs behind each non-obvious choice.
 
+## Author
+
+Built by **Chris Rollins** - full-stack / AI engineer.
+
+- Portfolio & case study: **[rollinsdigital.com/projects/audit-grade-etl-pipeline](https://rollinsdigital.com/projects/audit-grade-etl-pipeline)**
+- GitHub: [github.com/chrisrollins-labs](https://github.com/chrisrollins-labs)
+- LinkedIn: [in/christopher-t-rollins](https://www.linkedin.com/in/christopher-t-rollins)
+
+This is a sanitized reference implementation from my portfolio - the engineering patterns of a production system, with the proprietary parts left out.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
