@@ -2,10 +2,12 @@ from pathlib import Path
 
 from agpipeline.cli import main
 
-STATEMENTS = Path(__file__).resolve().parents[1] / "examples" / "sample-statements"
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
+STATEMENTS = EXAMPLES / "sample-statements"
 DEMOBANK = str(STATEMENTS / "demobank_checking_2026-01.txt")
 MERIDIAN = str(STATEMENTS / "meridian_savings_2026-02.txt")
 CSV = str(STATEMENTS / "openledger_export_2026-03.csv")
+REDACTION_CONFIG = str(EXAMPLES / "redaction-config.json")
 
 
 def test_end_to_end_pipeline(tmp_path: Path) -> None:
@@ -41,4 +43,19 @@ def test_redact_cli_self_tests_and_writes(tmp_path: Path) -> None:
     assert main(["redact", "--in", str(src), "--out", str(out)]) == 0
     text = out.read_text()
     assert "123-45-6789" not in text
+    assert "Acme LLC" in text
+
+
+def test_redact_cli_with_shipped_example_config(tmp_path: Path) -> None:
+    # The example config must be complete enough to pass the redactor's self-test,
+    # so the exact command documented in the README runs without raising.
+    src = tmp_path / "notes.txt"
+    src.write_text(
+        "SSN 123-45-6789, acct 1234567890123, mail a@b.com, tel 512-555-0100, keep Acme LLC"
+    )
+    out = tmp_path / "notes.redacted.txt"
+    assert main(["redact", "--in", str(src), "--out", str(out), "--config", REDACTION_CONFIG]) == 0
+    text = out.read_text()
+    for token in ("123-45-6789", "1234567890123", "a@b.com", "512-555-0100"):
+        assert token not in text
     assert "Acme LLC" in text

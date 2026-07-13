@@ -27,8 +27,11 @@ def test_self_test_passes_with_default_rules() -> None:
 
 
 def test_self_test_fails_when_rules_miss_a_sensitive_class() -> None:
-    # The example config has no phone rule, so the self-test must catch the gap.
-    rules = rules_from_config(json.loads((EXAMPLES / "redaction-config.json").read_text()))
+    # Drop a sensitive class from an otherwise-complete config: the self-test
+    # must catch the gap rather than let that class through.
+    config = json.loads((EXAMPLES / "redaction-config.json").read_text())
+    config["rules"] = [rule for rule in config["rules"] if rule["name"] != "phone"]
+    rules = rules_from_config(config)
     with pytest.raises(SelfTestError):
         run_self_test(rules)
 
